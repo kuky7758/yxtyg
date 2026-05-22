@@ -1,0 +1,81 @@
+﻿server:
+  port: 10010
+  # 澧炲姞璇锋眰浣撳ぇ灏忛檺鍒讹紝鏀寔Base64澶у浘鐗囦紶杈?
+  tomcat:
+    max-http-form-post-size: 100MB
+    max-swallow-size: 100MB
+    # 鍚敤 UTF-8 缂栫爜鐨勫搷搴斿ご
+    uri-encoding: UTF-8
+  servlet:
+    # 鍝嶅簲缂栫爜
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: yxtyg-admin
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/yxtyg_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0
+    timeout: 10000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  # 澧炲姞JSON璇锋眰浣撳ぇ灏忛檺鍒讹紝鏀寔Base64澶у浘鐗囦紶杈?
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.jscm.yxtyg.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    # 鍏抽棴 MyBatis 鑷甫鐨?SQL 鏃ュ織锛屼娇鐢?Logback 缁熶竴杈撳嚭
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 鏃ュ織閰嶇疆
+logging:
+  level:
+    root: INFO
+    com.jscm.yxtyg: DEBUG
+  file:
+    path: ./logs
+    name: ./logs/yxtyg-admin.log
+
+# AI閰嶇疆
+ai:
+  ollama:
+    url: http://gugang.i234.me:11868
+    # url: http://localhost:11434
+    model: qwen3:8b
