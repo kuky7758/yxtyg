@@ -1,0 +1,8 @@
+{
+  "requirementName": "优化客服系统响应速度",
+  "requirementDesc": "客服系统高峰期响应延迟，需要优化数据库查询和缓存策略",
+  "productManager": "李四",
+  "systemName": "客服中心",
+  "estimatedWorkload": 20.00,
+  "estimatedAmount": 18000.00
+}

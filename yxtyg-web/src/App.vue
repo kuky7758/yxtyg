@@ -49,8 +49,24 @@
             </el-menu-item>
           </el-submenu>
 
+          <!-- 工作量核定 -->
+          <el-submenu index="workload">
+            <template slot="title">
+              <i class="el-icon-s-order"></i>
+              <span>工作量核定</span>
+            </template>
+            <el-menu-item v-if="hasAnyRole(['DEVELOPER_ADMIN', 'SYSTEM_ADMIN'])" index="/workload/requirement">
+              <i class="el-icon-s-management"></i>
+              <span>需求管理</span>
+            </el-menu-item>
+            <el-menu-item v-if="hasAnyRole(['PRODUCT_MANAGER', 'SYSTEM_ADMIN'])" index="/workload/todo">
+              <i class="el-icon-s-claim"></i>
+              <span>我的待办</span>
+            </el-menu-item>
+          </el-submenu>
+
           <!-- 模型设置 -->
-          <el-submenu index="model">
+          <el-submenu v-if="hasAnyRole(['SYSTEM_ADMIN'])" index="model">
             <template slot="title">
               <i class="el-icon-setting"></i>
               <span>模型设置</span>
@@ -62,6 +78,18 @@
             <el-menu-item index="/agent-config">
               <i class="el-icon-cpu"></i>
               <span>智能体参数</span>
+            </el-menu-item>
+          </el-submenu>
+
+          <!-- 系统管理 -->
+          <el-submenu v-if="hasAnyRole(['SYSTEM_ADMIN'])" index="system">
+            <template slot="title">
+              <i class="el-icon-s-tools"></i>
+              <span>系统管理</span>
+            </template>
+            <el-menu-item index="/user-manage">
+              <i class="el-icon-user-solid"></i>
+              <span>用户管理</span>
             </el-menu-item>
           </el-submenu>
         </el-menu>
@@ -78,12 +106,18 @@
 </template>
 
 <script>
+import { hasAnyRole, hasRole } from '@/utils/permission'
+
 export default {
   name: 'App',
   computed: {
     activeMenu() {
       return this.$route.path
     }
+  },
+  methods: {
+    hasAnyRole,
+    hasRole
   }
 }
 </script>

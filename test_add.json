@@ -1,0 +1,8 @@
+{
+  "requirementName": "优化账单查询接口性能",
+  "requirementDesc": "当前账单查询接口在并发场景下响应时间超过3秒，需优化至1秒内",
+  "productManager": "张三",
+  "systemName": "计费中心",
+  "estimatedWorkload": 15.00,
+  "estimatedAmount": 12000.00
+}
