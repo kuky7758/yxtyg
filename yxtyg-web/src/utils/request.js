@@ -10,9 +10,15 @@ const service = axios.create({
   }
 })
 
+const TOKEN_KEY = 'yxtyg_token'
+
 // 请求拦截器
 service.interceptors.request.use(
   config => {
+    const token = localStorage.getItem(TOKEN_KEY)
+    if (token) {
+      config.headers['X-Token'] = token
+    }
     return config
   },
   error => {
@@ -25,6 +31,13 @@ service.interceptors.request.use(
 service.interceptors.response.use(
   response => {
     const res = response.data
+    if (res.code === 401) {
+      // 登录过期，清除token并跳转登录页
+      localStorage.removeItem(TOKEN_KEY)
+      localStorage.removeItem('yxtyg_user')
+      window.location.href = '/login'
+      return Promise.reject(new Error(res.message || '登录已过期'))
+    }
     if (res.code !== 200) {
       // 业务错误（非200），使用顶部通知框提示，3秒后消失
       Notification({
